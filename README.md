@@ -13,16 +13,9 @@ Laporan proyek implementasi. Permainan **ular tangga berbasis audio** untuk
 
 **Tangga Suara** adalah permainan ular tangga edukatif yang dirancang dengan
 prinsip **"visualisasi dari pengalaman audio"**: setiap informasi penting
-disampaikan secara **berlapis (redundant coding)** — diucapkan (suara/TTS),
-digetarkan (haptic), **dan** ditampilkan secara visual — sehingga dapat
+disampaikan secara **berlapis (redundant coding)** diucapkan (suara/TTS),
+digetarkan (haptic), **dan** ditampilkan secara visual sehingga dapat
 dimainkan oleh anak tunanetra sekaligus terlihat jelas saat didemokan.
-
-Aplikasi melayani **3 audiens**:
-
-1. **Anak tunanetra** (pengguna utama) — bermain lewat suara, getaran, dan gestur.
-2. **Guru / orang tua** (awas) — mengelola bank soal melalui **Mode Guru** (visual).
-3. **Demo IMK** — tampilan visual yang merepresentasikan pengalaman audio untuk
-   keperluan presentasi.
 
 Cara main singkat: pemain melempar dadu (ketuk dua kali atau **goyang HP**),
 bidak bergerak di papan 100 petak. Mendarat di **tangga** naik, di **ular** turun,
@@ -38,6 +31,7 @@ dapat di-swap ke Supabase tanpa mengubah UI).
 ## 2. Fitur Aplikasi
 
 ### Aksesibilitas inti (Web API nyata, bukan placeholder)
+
 - **Text-to-Speech (TTS)** Bahasa Indonesia (`speechSynthesis`, `lang=id-ID`) —
   membacakan label tombol, pertanyaan, dan setiap kejadian permainan.
 - **Haptic** (`navigator.vibrate`) dengan **pola berbeda per kejadian**
@@ -52,19 +46,21 @@ dapat di-swap ke Supabase tanpa mengubah UI).
   offline** dan **installable** ke home screen.
 
 ### 9 Layar
-| Layar | Fungsi |
-|---|---|
-| **Home** | Logo Audio Pulse Ring, tombol Mulai/Tutorial/Pengaturan, toggle musik. |
-| **Setup** | 3 langkah: jumlah pemain (1–4), kategori (multi-pilih), tingkat kesulitan. |
-| **Tutorial** | 4 tahap dengan latihan: Navigasi, Dadu, Scan, Kuis (error-tolerant). |
-| **Gameplay** | Papan 100 petak, dadu fungsional, narration bar, status giliran. |
-| **Scan Mode** | Pratinjau 6 petak ke depan + visualisasi pola haptik per jenis. |
-| **Kuis** | Pertanyaan + 3 opsi, feedback benar (confetti) / salah (penjelasan). |
-| **Skor Akhir** | Kartu juara, papan skor, rekap kuis, lencana pencapaian. |
-| **Mode Guru** | Gerbang PIN (demo `1234`) → dashboard statistik → CRUD soal + preview TTS. |
-| **Pengaturan** | Toggle Suara/Musik/Getaran, uji suara, pintu masuk Mode Guru. |
+
+| Layar          | Fungsi                                                                     |
+| -------------- | -------------------------------------------------------------------------- |
+| **Home**       | Logo Audio Pulse Ring, tombol Mulai/Tutorial/Pengaturan, toggle musik.     |
+| **Setup**      | 3 langkah: jumlah pemain (1–4), kategori (multi-pilih), tingkat kesulitan. |
+| **Tutorial**   | 4 tahap dengan latihan: Navigasi, Dadu, Scan, Kuis (error-tolerant).       |
+| **Gameplay**   | Papan 100 petak, dadu fungsional, narration bar, status giliran.           |
+| **Scan Mode**  | Pratinjau 6 petak ke depan + visualisasi pola haptik per jenis.            |
+| **Kuis**       | Pertanyaan + 3 opsi, feedback benar (confetti) / salah (penjelasan).       |
+| **Skor Akhir** | Kartu juara, papan skor, rekap kuis, lencana pencapaian.                   |
+| **Mode Guru**  | Gerbang PIN (demo `1234`) → dashboard statistik → CRUD soal + preview TTS. |
+| **Pengaturan** | Toggle Suara/Musik/Getaran, uji suara, pintu masuk Mode Guru.              |
 
 ### Logika permainan
+
 - Papan 100 petak; deteksi saat mendarat dengan urutan **tangga → ular → edukasi**.
 - Dadu acak 1–6 dengan animasi; rotasi giliran 1–4 pemain.
 - Petak edukasi memunculkan kuis; **giliran tidak berpindah** sampai dijawab.
@@ -73,6 +69,7 @@ dapat di-swap ke Supabase tanpa mengubah UI).
   toggle suara/musik.
 
 ### Bank soal (backend fleksibel)
+
 - **Default**: `LocalQuestionRepo` — seed dari `public/data/questions.json`,
   perubahan disimpan ke `localStorage` (offline-first).
 - **Opsional**: `SupabaseQuestionRepo` — aktif lewat variabel `.env`, UI tidak
@@ -115,10 +112,11 @@ project/
 ```
 
 **Alur data utama:**
-- **`gameStore`** adalah jantung aplikasi — sebuah *state machine* (`idle →
-  rolling → moving → quiz → finished`). Setiap perubahan kejadian memanggil
+
+- **`gameStore`** adalah jantung aplikasi — sebuah _state machine_ (`idle →
+rolling → moving → quiz → finished`). Setiap perubahan kejadian memanggil
   helper internal `say()` yang sekaligus: (1) mengatur teks narasi, (2)
-  memanggil TTS, dan (3) memicu getaran — inilah implementasi *redundant coding*.
+  memanggil TTS, dan (3) memicu getaran — inilah implementasi _redundant coding_.
 - **`settingsStore`** menyimpan preferensi (suara/musik/getaran) dan
   dipersistensikan ke `localStorage`. `tts.ts` & `haptics.ts` membaca store ini
   untuk menghormati tombol mute.
@@ -127,10 +125,6 @@ project/
   tombol kembali).
 - **`repo/`** menyembunyikan sumber data di balik satu interface, sehingga
   beralih dari JSON lokal ke Supabase tidak menyentuh kode UI sama sekali.
-
-> Catatan: file desain `*.dc.html` hanya dipakai sebagai **referensi visual**.
-> Runtime `support.js` diabaikan dan seluruh tampilan ditulis ulang sebagai
-> komponen React yang bersih.
 
 ---
 
@@ -148,34 +142,34 @@ Buka **http://localhost:5173** di browser. Untuk tampilan mobile yang pas,
 aktifkan **device toolbar** di DevTools (Ctrl+Shift+M).
 
 ### Perintah lain
-| Perintah | Fungsi |
-|---|---|
-| `npm run dev` | Server pengembangan (hot reload). |
-| `npm run build` | Build produksi + service worker (folder `dist/`). |
-| `npm run preview` | Menyajikan hasil build — untuk **uji PWA / offline / install**. |
-| `npm run typecheck` | Pengecekan tipe TypeScript. |
-| `npm run gen:icons` | Regenerasi ikon PWA. |
+
+| Perintah            | Fungsi                                                          |
+| ------------------- | --------------------------------------------------------------- |
+| `npm run dev`       | Server pengembangan (hot reload).                               |
+| `npm run build`     | Build produksi + service worker (folder `dist/`).               |
+| `npm run preview`   | Menyajikan hasil build — untuk **uji PWA / offline / install**. |
+| `npm run typecheck` | Pengecekan tipe TypeScript.                                     |
+| `npm run gen:icons` | Regenerasi ikon PWA.                                            |
 
 > **Uji fitur offline & "install ke HP"**: jalankan `npm run build` lalu
 > `npm run preview` (service worker hanya aktif pada hasil build, bukan saat
 > `npm run dev`).
 
 ### Mencoba di HP (disarankan — TTS & getaran paling terasa di perangkat asli)
+
 ```bash
 cd project
 npm run dev -- --host
 ```
+
 Buka alamat **Network** yang ditampilkan (mis. `http://192.168.x.x:5173`) dari
-browser HP yang satu jaringan WiFi. 🎧 Gunakan headphone untuk pengalaman terbaik.
+browser HP yang satu jaringan WiFi. Gunakan headphone untuk pengalaman terbaik.
 
 ### Catatan penggunaan
+
 - **Suara** baru berbunyi setelah interaksi pertama (kebijakan autoplay browser).
-- **Mode Guru**: Home → ⚙️ Pengaturan → Mode Guru, **PIN demo `1234`**.
+- **Mode Guru**: Home -> Pengaturan -> Mode Guru, **PIN demo `1234`**.
 - **Backend Supabase** (opsional): salin `.env.example` ke `.env`, isi
   `VITE_QUESTION_REPO=supabase` beserta URL & anon key.
 
 ---
-
-*Dokumentasi tambahan: [`project/README.md`](./project/README.md) (spesifikasi
-desain & design system) · [`project/RUNNING.md`](./project/RUNNING.md) (peta
-arsitektur teknis).*
