@@ -1,30 +1,17 @@
 # Tangga Suara — Audio Snake & Ladder Game
 
 Laporan proyek implementasi. Permainan **ular tangga berbasis audio** untuk
-**anak tunanetra usia 6–14 tahun**, berjalan sebagai **web mobile (PWA)**.
-
-> Kode aplikasi ada di folder [`project/`](./project). Spesifikasi desain asli
-> (handoff) ada di [`project/README.md`](./project/README.md), dan panduan teknis
-> ringkas di [`project/RUNNING.md`](./project/RUNNING.md).
+**anak tunanetra usia 6–14 tahun**, berjalan sebagai **web mobile**.
 
 ---
 
 ## 1. Deskripsi Aplikasi
 
-**Tangga Suara** adalah permainan ular tangga edukatif yang dirancang dengan
-prinsip **"visualisasi dari pengalaman audio"**: setiap informasi penting
-disampaikan secara **berlapis (redundant coding)** diucapkan (suara/TTS),
-digetarkan (haptic), **dan** ditampilkan secara visual sehingga dapat
-dimainkan oleh anak tunanetra sekaligus terlihat jelas saat didemokan.
+**Tangga Suara** adalah permainan ular tangga edukatif yang dirancang dengan prinsip **"visualisasi dari pengalaman audio"**: setiap informasi penting disampaikan secara **berlapis (redundant coding)** diucapkan (suara/TTS),digetarkan (haptic), **dan** ditampilkan secara visual sehingga dapat dimainkan oleh anak tunanetra sekaligus terlihat jelas saat didemokan.
 
-Cara main singkat: pemain melempar dadu (ketuk dua kali atau **goyang HP**),
-bidak bergerak di papan 100 petak. Mendarat di **tangga** naik, di **ular** turun,
-dan di **petak edukasi** muncul **kuis**; jawaban benar memberi **bonus +3 petak**
-tanpa hukuman bila salah. Pemain pertama mencapai petak 100 menang.
+Cara main singkat: pemain melempar dadu (ketuk dua kali atau **goyang HP**), bidak bergerak di papan 100 petak. Mendarat di **tangga** naik, di **ular** turun, dan di **petak edukasi** muncul **kuis**; jawaban benar memberi **bonus +3 petak** tanpa hukuman bila salah. Pemain pertama mencapai petak 100 menang.
 
-**Stack:** React 18 + Vite + TypeScript, Tailwind CSS, Zustand (state), PWA
-(installable + offline). Bank soal memakai pola **repository** (JSON lokal,
-dapat di-swap ke Supabase tanpa mengubah UI).
+**Stack:** React 18 + Vite + TypeScript, Tailwind CSS, Zustand, PWA (installable + offline). Bank soal memakai pola **repository** (JSON lokal, dapat di-swap ke Supabase tanpa mengubah UI).
 
 ---
 
