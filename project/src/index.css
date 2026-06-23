@@ -1,0 +1,412 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark light;
+  --c-primary: #1b4965;
+  --c-secondary: #62b6cb;
+  --c-accent: #f4a261;
+  --c-success: #2a9d8f;
+  --c-danger: #e76f51;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0f0f1a;
+  font-family: Inter, system-ui, sans-serif;
+  /* Minimum 18px body text per design system. */
+  font-size: 18px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* The app is mobile-first, centered with a max-width of 430px. */
+.app-frame {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+textarea,
+input {
+  font-family: Inter, sans-serif;
+}
+textarea:focus,
+input:focus {
+  outline: none;
+}
+
+/* Visible focus ring for keyboard / switch-control users (a11y). */
+:focus-visible {
+  outline: 3px solid #62b6cb;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   Keyframes (consolidated from the design prototypes, ts- prefix)
+   ============================================================ */
+
+/* Audio Pulse Ring — concentric expanding rings */
+@keyframes ts-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  70% {
+    opacity: 0.12;
+  }
+  100% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+/* Breathing core; element `color` drives the glow tint via currentColor */
+@keyframes ts-core {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 38px currentColor;
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 56px currentColor;
+  }
+}
+
+/* Waveform bars / haptic bars — size-independent via scaleY */
+@keyframes ts-wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Equalizer bars (music indicator) */
+@keyframes ts-eqbar {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Touch ripple */
+@keyframes ts-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Fade-in upward (tooltips, feedback) */
+@keyframes ts-float-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gentle hover bob (tutorial illustrations) */
+@keyframes ts-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Toast drop-in */
+@keyframes ts-toast {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dice spin */
+@keyframes ts-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Turn pill glow — element `color` drives the tint */
+@keyframes ts-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 10px currentColor;
+  }
+  50% {
+    box-shadow: 0 0 22px currentColor;
+  }
+}
+
+/* Ladder / snake particle drift */
+@keyframes ts-up {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-70px) scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes ts-down {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(70px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* Phone shake (rotate) */
+@keyframes ts-shake-rot {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-9deg);
+  }
+  75% {
+    transform: rotate(9deg);
+  }
+}
+
+/* Error shake (translate) for PIN */
+@keyframes ts-shake-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+/* Pop-in */
+@keyframes ts-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Confetti fall */
+@keyframes ts-fall {
+  0% {
+    transform: translateY(-20px) rotate(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(900px) rotate(500deg);
+    opacity: 0;
+  }
+}
+
+/* Rise + fade */
+@keyframes ts-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Step slide transitions */
+@keyframes ts-in-r {
+  from {
+    transform: translateX(44px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes ts-in-l {
+  from {
+    transform: translateX(-44px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Setup arrow nudges */
+@keyframes ts-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+@keyframes ts-nudge-l {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+}
+
+/* Bouncing chevron */
+@keyframes ts-arrow {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+/* Swipe hint */
+@keyframes ts-swipe {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(5px);
+    opacity: 1;
+  }
+}
+
+/* Tutorial finger tap */
+@keyframes ts-tap {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-4px, -4px);
+    opacity: 1;
+  }
+}
+
+/* Trophy wobble */
+@keyframes ts-trophy {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+/* Bottom sheet slide up */
+@keyframes ts-sheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Simple fade */
+@keyframes ts-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Respect users who prefer reduced motion: keep state changes, drop looping
+   decorative motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

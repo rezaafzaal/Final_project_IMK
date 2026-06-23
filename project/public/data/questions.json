@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "categories": {
+    "umum": "Pengetahuan Umum",
+    "matematika": "Matematika",
+    "mandiri": "Kemandirian"
+  },
+  "questions": [
+    {
+      "id": "umum-01",
+      "category": "umum",
+      "difficulty": "mudah",
+      "text": "Apa ibukota negara Indonesia?",
+      "options": ["Jakarta", "Surabaya", "Bandung"],
+      "correctIndex": 0,
+      "explanation": "Jakarta adalah ibukota negara Indonesia."
+    },
+    {
+      "id": "umum-02",
+      "category": "umum",
+      "difficulty": "mudah",
+      "text": "Hewan apa yang punya belalai panjang?",
+      "options": ["Gajah", "Kuda", "Sapi"],
+      "correctIndex": 0,
+      "explanation": "Gajah adalah hewan yang punya belalai panjang."
+    },
+    {
+      "id": "umum-03",
+      "category": "umum",
+      "difficulty": "mudah",
+      "text": "Hewan apa yang punya sayap dan bisa terbang?",
+      "options": ["Kucing", "Burung", "Ikan"],
+      "correctIndex": 1,
+      "explanation": "Burung punya sayap sehingga bisa terbang."
+    },
+    {
+      "id": "umum-04",
+      "category": "umum",
+      "difficulty": "sedang",
+      "text": "Ada berapa jumlah warna pada pelangi?",
+      "options": ["Lima", "Tiga", "Tujuh"],
+      "correctIndex": 2,
+      "explanation": "Pelangi memiliki tujuh warna."
+    },
+    {
+      "id": "umum-05",
+      "category": "umum",
+      "difficulty": "mudah",
+      "text": "Apa warna langit saat siang yang cerah?",
+      "options": ["Merah", "Biru", "Hijau"],
+      "correctIndex": 1,
+      "explanation": "Saat siang yang cerah, langit berwarna biru."
+    },
+    {
+      "id": "umum-06",
+      "category": "umum",
+      "difficulty": "mudah",
+      "text": "Di mana ikan hidup?",
+      "options": ["Di darat", "Di air", "Di udara"],
+      "correctIndex": 1,
+      "explanation": "Ikan hidup di air dan bernapas dengan insang."
+    },
+    {
+      "id": "mtk-01",
+      "category": "matematika",
+      "difficulty": "mudah",
+      "text": "Berapa hasil dari 2 + 3?",
+      "options": ["Empat", "Lima", "Enam"],
+      "correctIndex": 1,
+      "explanation": "Dua tambah tiga sama dengan lima."
+    },
+    {
+      "id": "mtk-02",
+      "category": "matematika",
+      "difficulty": "mudah",
+      "text": "Berapa hasil dari 3 + 4?",
+      "options": ["Enam", "Tujuh", "Delapan"],
+      "correctIndex": 1,
+      "explanation": "Tiga tambah empat sama dengan tujuh."
+    },
+    {
+      "id": "mtk-03",
+      "category": "matematika",
+      "difficulty": "mudah",
+      "text": "Berapa hasil dari 10 - 6?",
+      "options": ["Empat", "Lima", "Tiga"],
+      "correctIndex": 0,
+      "explanation": "Sepuluh kurang enam sama dengan empat."
+    },
+    {
+      "id": "mtk-04",
+      "category": "matematika",
+      "difficulty": "sedang",
+      "text": "Berapa hasil dari 10 - 4?",
+      "options": ["Enam", "Tujuh", "Lima"],
+      "correctIndex": 0,
+      "explanation": "Sepuluh kurang empat sama dengan enam."
+    },
+    {
+      "id": "mtk-05",
+      "category": "matematika",
+      "difficulty": "mudah",
+      "text": "Angka tepat setelah angka 8 adalah?",
+      "options": ["Tujuh", "Sembilan", "Sepuluh"],
+      "correctIndex": 1,
+      "explanation": "Angka setelah delapan adalah sembilan."
+    },
+    {
+      "id": "mtk-06",
+      "category": "matematika",
+      "difficulty": "sedang",
+      "text": "Ada berapa hari dalam satu minggu?",
+      "options": ["Lima", "Sepuluh", "Tujuh"],
+      "correctIndex": 2,
+      "explanation": "Satu minggu terdiri dari tujuh hari."
+    },
+    {
+      "id": "mdr-01",
+      "category": "mandiri",
+      "difficulty": "mudah",
+      "text": "Sebelum makan, sebaiknya kita melakukan apa?",
+      "options": ["Cuci tangan", "Tidur", "Berlari"],
+      "correctIndex": 0,
+      "explanation": "Cuci tangan dulu agar bersih sebelum makan."
+    },
+    {
+      "id": "mdr-02",
+      "category": "mandiri",
+      "difficulty": "sedang",
+      "text": "Saat menyeberang jalan, kita harus melihat ke arah?",
+      "options": ["Atas dan bawah", "Kiri dan kanan", "Belakang saja"],
+      "correctIndex": 1,
+      "explanation": "Lihat kiri dan kanan dulu agar aman saat menyeberang."
+    },
+    {
+      "id": "mdr-03",
+      "category": "mandiri",
+      "difficulty": "mudah",
+      "text": "Setelah bangun tidur, sebaiknya kita merapikan apa?",
+      "options": ["Tempat tidur", "Atap rumah", "Pagar"],
+      "correctIndex": 0,
+      "explanation": "Merapikan tempat tidur sendiri melatih kemandirian."
+    },
+    {
+      "id": "mdr-04",
+      "category": "mandiri",
+      "difficulty": "mudah",
+      "text": "Sebelum tidur, sebaiknya kita menggosok apa?",
+      "options": ["Sepatu", "Gigi", "Meja"],
+      "correctIndex": 1,
+      "explanation": "Menggosok gigi sebelum tidur menjaga gigi tetap sehat."
+    },
+    {
+      "id": "mdr-05",
+      "category": "mandiri",
+      "difficulty": "sedang",
+      "text": "Kalau baju kotor, sebaiknya ditaruh di mana?",
+      "options": ["Keranjang cucian", "Atas kasur", "Lantai"],
+      "correctIndex": 0,
+      "explanation": "Baju kotor ditaruh di keranjang cucian agar rapi."
+    }
+  ]
+}

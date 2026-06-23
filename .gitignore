@@ -1,0 +1,58 @@
+# ===== Dependencies =====
+node_modules/
+.pnp
+.pnp.js
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+
+# ===== Build output =====
+dist/
+dist-ssr/
+build/
+*.tsbuildinfo
+
+# ===== Vite / PWA generated =====
+dev-dist/
+# generated PWA service worker & assets (regenerate via `npm run build`)
+project/dev-dist/
+
+# ===== Generated artifacts =====
+# screenshots dihasilkan oleh scripts/shots*.mjs
+screenshots/
+# ikon PWA dihasilkan oleh `npm run gen:icons`
+# (hapus baris di bawah jika ingin men-commit ikonnya)
+# project/public/icons/*.png
+
+# ===== File desain handoff (referensi visual saja, tidak dipakai aplikasi) =====
+project/*.dc.html
+project/support.js
+project/.thumbnail
+
+# ===== Environment / secrets =====
+.env
+.env.*
+!.env.example
+
+# ===== Logs =====
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Editor / OS =====
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.local
+
+# ===== Test / coverage =====
+coverage/
+.nyc_output/
+
+# ===== Playwright (jika dipakai untuk screenshot) =====
+playwright-report/
+test-results/
